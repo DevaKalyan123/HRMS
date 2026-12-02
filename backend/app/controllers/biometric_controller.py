@@ -136,3 +136,33 @@ class BiometricController:
                 "success": False,
                 "message": "Internal server error"
             }), 500
+
+        
+    @staticmethod
+    def get_punch_monitoring():
+
+        if 'user_id' not in session or not session.get('is_admin'):
+            return jsonify({
+                "success": False,
+                "message": "Access denied"
+            }), 403
+
+        try:
+            result = biometric_service.get_punch_monitoring()
+
+            return jsonify({
+                "success": True,
+                "data": result
+            }), 200
+
+        except RuntimeError:
+            return jsonify({
+                "success": False,
+                "message": "Database unavailable"
+            }), 503
+
+        except Exception:
+            return jsonify({
+                "success": False,
+                "message": "Internal server error"
+            }), 500

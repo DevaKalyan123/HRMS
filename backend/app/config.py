@@ -1,7 +1,7 @@
 import os
 
 class Config:
-    SECRET_KEY = "secret123"
+    SECRET_KEY = os.getenv("FLASK_SECRET_KEY")
     SESSION_COOKIE_NAME = "hrms_session"
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "None"

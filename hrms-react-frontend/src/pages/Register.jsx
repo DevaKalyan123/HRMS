@@ -18,6 +18,7 @@ function Register() {
   const [accessMessage, setAccessMessage] = useState("");
 
   const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("");
 
   // --------------------------------------------------
   // CHECK ADMIN ACCESS
@@ -87,9 +88,10 @@ function Register() {
     event.preventDefault();
 
     if (!isAdmin) {
-      setMessage("Admin access required.");
-      return;
-    }
+  setMessage("Admin access required.");
+  setMessageType("error");
+  return;
+}
 
     setLoading(true);
     setMessage("");
@@ -111,16 +113,15 @@ function Register() {
       console.log("REGISTER RESPONSE:", data);
 
       if (response.ok && data.success) {
-        setMessage(
-          "Registered successfully. Redirecting to login..."
-        );
+  setMessage("Registered successfully. Redirecting to login...");
+  setMessageType("success");
 
-        setTimeout(() => {
-          window.location.href = "/login";
-        }, 1000);
+  setTimeout(() => {
+    window.location.href = "/login";
+  }, 1000);
 
-        return;
-      }
+  return;
+}
 
       // If backend says admin access is required
       if (response.status === 403) {
@@ -132,9 +133,11 @@ function Register() {
       }
 
       setMessage(data.message || "Registration failed.");
+setMessageType("error");
     } catch (error) {
       console.error("Registration error:", error);
       setMessage("Unable to connect to the server.");
+setMessageType("error");
     } finally {
       setLoading(false);
     }
@@ -215,10 +218,10 @@ function Register() {
         </p>
 
         {message && (
-          <div className="flash-messages">
-            <p>{message}</p>
-          </div>
-        )}
+  <div className={`flash-messages ${messageType}`}>
+    <p>{message}</p>
+  </div>
+)}
 
         <form
           onSubmit={handleRegister}

@@ -260,6 +260,8 @@ def register():
 
             # IMPORTANT: save to database
             conn.commit()
+            from app.services import kiosk_attendance_service
+            kiosk_attendance_service.EMPLOYEE_FACE_CACHE = None
 
             logging.info(
                 f"User registered successfully: {username} ({email})"

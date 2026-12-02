@@ -296,11 +296,11 @@ function AdminSidebar({
       ======================================================= */}
 
       <nav
-        className={`sidebar-pc ${
-          showSidebar ? "show" : ""
-        }`}
-        id="sidebar"
-      >
+  className={`sidebar-pc ${
+    showSidebar ? "sidebar-open" : ""
+  }`}
+  id="sidebar"
+>
 
         {/* ====================================================
             HEADER
@@ -430,6 +430,54 @@ function AdminSidebar({
               </button>
 
             </li>
+
+            {/* KIOSK ATTENDANCE */}
+            <li
+              className={
+                activeSection === "kiosk-attendance" ? "active" : ""
+              }
+            >
+              <button
+                type="button"
+                className="sidebar-link-button"
+                onClick={() => handleNavigation("kiosk-attendance")}
+              >
+                <i className="fas fa-id-card" />
+                <span>Kiosk Attendance</span>
+              </button>
+            </li>
+            
+{/* BIOMETRIC DEVICES */}
+<li
+  className={
+    activeSection === "biometric-devices" ? "active" : ""
+  }
+>
+  <button
+    type="button"
+    className="sidebar-link-button"
+    onClick={() => handleNavigation("biometric-devices")}
+  >
+    <i className="fas fa-fingerprint" />
+    <span>Biometric Devices</span>
+  </button>
+</li>
+
+{/* BIOMETRIC MONITORING */}
+<li
+  className={
+    activeSection === "biometric-monitoring" ? "active" : ""
+  }
+>
+  <button
+    type="button"
+    className="sidebar-link-button"
+    onClick={() => handleNavigation("biometric-monitoring")}
+  >
+    <i className="fas fa-chart-line" />
+    <span>Biometric Monitoring</span>
+  </button>
+</li>
 
             {/* EVENT MANAGEMENT */}
 

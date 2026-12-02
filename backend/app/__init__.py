@@ -14,11 +14,13 @@ from app.routes.birthday_routes import birthday_bp
 from app.routes.payslip_routes import payslip_bp
 from app.routes.event_routes import event_bp
 from app.routes.biometric_routes import biometric_bp
-
+from app.routes.kiosk_routes import kiosk_bp
+from app.routes.adms_routes import adms_bp
 def create_app():
-    load_dotenv()
+    load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "..", ".env"))
     app = Flask(__name__)
     app.config.from_object(Config)
+    app.config["SECRET_KEY"] = os.getenv("FLASK_SECRET_KEY")
     CORS(
     app,
     resources={
@@ -52,6 +54,8 @@ def create_app():
     app.register_blueprint(document_bp, url_prefix="/document")
     app.register_blueprint(attendance_bp)
     app.register_blueprint(biometric_bp, url_prefix="/biometric")
+    app.register_blueprint(adms_bp)
+    app.register_blueprint(kiosk_bp, url_prefix="/kiosk")
     app.register_blueprint(dashboard_bp)
     app.register_blueprint(admin_bp, url_prefix="/admin")
     app.register_blueprint(birthday_bp)

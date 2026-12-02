@@ -33,6 +33,9 @@ import "../styles/admin/modals.css";
 import "../styles/admin/responsive.css";
 import "../styles/admin/event-management.css";
 import "../styles/admin/event-calendar.css";
+import KioskAttendance from "../components/admin/KioskAttendance";
+import BiometricDevices from "../components/admin/BiometricDevices";
+import BiometricMonitoring from "../components/admin/BiometricMonitoring";
 function AdminDashboard() {
   // ============================================================
   // ACTIVE SECTION
@@ -171,6 +174,44 @@ function AdminDashboard() {
   }, []);
 
   // ============================================================
+  // AUTO REFRESH ATTENDANCE (KIOSK + NORMAL)
+  // ============================================================
+
+  useEffect(() => {
+    let isMounted = true;
+    let isLoading = false;
+
+    const refreshAttendance = async () => {
+      if (isLoading) return;
+
+      isLoading = true;
+
+      try {
+        const data = await getAdminDashboard();
+
+        if (isMounted && data?.success) {
+          setAttendance(data.attendance || []);
+          setAllAttendance(
+            data.allAttendance || data.attendance || []
+          );
+        }
+      } catch (error) {
+        console.error("Attendance refresh failed:", error);
+      } finally {
+        isLoading = false;
+      }
+    };
+
+    const intervalId = setInterval(refreshAttendance, 10000);
+
+    return () => {
+      isMounted = false;
+      clearInterval(intervalId);
+    };
+  }, []);
+
+
+  // ============================================================
   // SECTION CHANGE
   // ============================================================
 
@@ -219,6 +260,18 @@ function AdminDashboard() {
         {activeSection === "attendance" && (
           <AttendanceModule attendance={attendance} />
         )}
+        {/* KIOSK ATTENDANCE */}
+        {activeSection === "kiosk-attendance" && (
+  <KioskAttendance />
+        )}    
+        {/* BIOMETRIC DEVICES */}
+{activeSection === "biometric-devices" && (
+  <BiometricDevices />
+)}
+{/* BIOMETRIC MONITORING */}
+{activeSection === "biometric-monitoring" && (
+  <BiometricMonitoring />
+)}
         {/* ====================================================
     EVENT CALENDAR
 ===================================================== */}

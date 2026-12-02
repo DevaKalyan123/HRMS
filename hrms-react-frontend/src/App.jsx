@@ -7,6 +7,7 @@ import ResetPassword from "./pages/ResetPassword";
 
 import UserDashboard from "./pages/UserDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
+import KioskAttendance from "./pages/KioskAttendance";
 
 import Payslips from "./pages/Payslips";
 
@@ -62,7 +63,11 @@ function App() {
           path="/payslips"
           element={<Payslips />}
         />
-
+        {/* KIOSK ATTENDANCE */}
+<Route
+  path="/kiosk-attendance"
+  element={<KioskAttendance />}
+/>
 
         {/* ==================== UNKNOWN URL ==================== */}
 

@@ -16,8 +16,6 @@ def send_email(to_email, subject, body):
     smtp_server = os.getenv("MAIL_SERVER", "smtp.zoho.com")
     smtp_port = int(os.getenv("MAIL_PORT", 587))
 
-    print("DEBUG USER:", sender)   # 👈 debug
-    print("DEBUG PASS:", password)
 
     if not sender or not password:
         logging.error("SMTP credentials missing")

@@ -1672,7 +1672,7 @@ body {
         visibility: hidden;
     }
 
-    .sidebar-pc.show {
+    .sidebar-pc.sidebar-open {
         transform: translateX(0) !important;
         visibility: visible !important;
     }

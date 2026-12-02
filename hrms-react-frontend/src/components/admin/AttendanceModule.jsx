@@ -21,71 +21,55 @@ function AttendanceModule({
   const [updatingId, setUpdatingId] =
     useState(null);
 
-  // ============================================================
-  // DATE HELPERS
-  // ============================================================
+
+  const parseAttendanceDate = (value) => {
+    if (!value) return null;
+
+    const match = String(value).match(
+      /^(?:[A-Za-z]{3},\s*)?(\d{1,2})\s([A-Za-z]{3})\s(\d{4})\s(\d{2}):(\d{2}):(\d{2})\sGMT$/
+    );
+
+    if (match) {
+      const months = {
+        Jan: 0, Feb: 1, Mar: 2, Apr: 3,
+        May: 4, Jun: 5, Jul: 6, Aug: 7,
+        Sep: 8, Oct: 9, Nov: 10, Dec: 11
+      };
+
+      return new Date(
+        Number(match[3]),
+        months[match[2]],
+        Number(match[1]),
+        Number(match[4]),
+        Number(match[5]),
+        Number(match[6])
+      );
+    }
+
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? null : date;
+  };
 
   const getRecordDate = (record) => {
-    const value =
+    return parseAttendanceDate(
       record.login_time ||
       record.loginTime ||
       record.logout_time ||
-      record.logoutTime;
-
-    if (!value) {
-      return null;
-    }
-
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) {
-      return null;
-    }
-
-    return date;
+      record.logoutTime
+    );
   };
-
-  // ============================================================
-  // FORMAT DATE/TIME
-  // ============================================================
 
   const formatDateTime = (value) => {
-    if (!value) {
-      return "N/A";
-    }
+    if (!value) return "N/A";
 
-    const date = new Date(value);
+    const date = parseAttendanceDate(value);
+    if (!date) return String(value);
 
-    if (Number.isNaN(date.getTime())) {
-      return String(value)
-        .replace(" GMT", "")
-        .replace(" UTC", "");
-    }
+    const pad = (n) => String(n).padStart(2, "0");
 
-    const year = date.getFullYear();
-
-    const month = String(
-      date.getMonth() + 1
-    ).padStart(2, "0");
-
-    const day = String(
-      date.getDate()
-    ).padStart(2, "0");
-
-    const hours = String(
-      date.getHours()
-    ).padStart(2, "0");
-
-    const minutes = String(
-      date.getMinutes()
-    ).padStart(2, "0");
-
-    const seconds = String(
-      date.getSeconds()
-    ).padStart(2, "0");
-
-    return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
   };
+
 
   // ============================================================
   // SEARCH + VIEW FILTER

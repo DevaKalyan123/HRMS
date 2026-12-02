@@ -1,0 +1,156 @@
+
+.bio-page {
+  padding: 28px;
+  color: #243247;
+  min-height: 100%;
+}
+
+.bio-header {
+  margin-bottom: 25px;
+}
+
+.bio-header h2 {
+  font-size: 26px;
+  margin: 0 0 8px;
+  color: #172b4d;
+}
+
+.bio-header p {
+  color: #718096;
+  margin: 0;
+}
+
+.bio-panel {
+  background: #fff;
+  border: 1px solid #e3e9f1;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(30, 50, 80, 0.05);
+}
+
+.bio-panel h3 {
+  margin: 0 0 20px;
+  color: #243b5a;
+  font-size: 19px;
+}
+
+.bio-form {
+  max-width: 650px;
+}
+
+.bio-form label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 7px;
+  color: #44546a;
+}
+
+.bio-form input,
+.bio-form select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 19px;
+  border: 1px solid #d6deea;
+  border-radius: 7px;
+  font-size: 14px;
+  box-sizing: border-box;
+  background: #fff;
+  color: #26364a;
+}
+
+.bio-form input:focus,
+.bio-form select:focus {
+  outline: none;
+  border-color: #3478e5;
+  box-shadow: 0 0 0 3px rgba(52, 120, 229, 0.12);
+}
+
+.bio-btn {
+  background: #246bce;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.bio-btn:hover {
+  background: #1556ad;
+}
+
+.bio-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bio-message {
+  padding: 12px 15px;
+  background: #edf5ff;
+  border-left: 4px solid #3478e5;
+  border-radius: 5px;
+  margin-top: 15px;
+  color: #24538b;
+}
+
+.bio-table-wrap {
+  overflow-x: auto;
+}
+
+.bio-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 650px;
+}
+
+.bio-table th {
+  background: #f1f5fa;
+  color: #42536b;
+  text-align: left;
+  padding: 14px 12px;
+  font-weight: 700;
+  border-bottom: 1px solid #dce4ef;
+}
+
+.bio-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf0f5;
+  color: #44546a;
+}
+
+.bio-table tbody tr:hover {
+  background: #f7faff;
+}
+
+.bio-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.bio-active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.bio-inactive {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+@media (max-width: 768px) {
+  .bio-page {
+    padding: 16px;
+  }
+
+  .bio-panel {
+    padding: 17px;
+  }
+}
